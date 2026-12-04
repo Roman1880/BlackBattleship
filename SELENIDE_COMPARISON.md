@@ -427,3 +427,175 @@ public void testCompleteUserStoryWorkflowSelenide() {
 **Compilação:** BUILD SUCCESS  
 **Testes:** 7 testes implementados
 
+---
+
+# Suite 122669 — User Stories 5 a 8 (Selenium vs Selenide)
+
+Implementação paralela das mesmas quatro user stories atribuídas a **122669 (Luo Hang)**:
+US5 (guias do jogo), US6 (posicionamento de navios), US7 (disparo no tabuleiro
+adversário) e US8 (criação de torneio).
+
+## 📁 Ficheiros
+
+| Versão | Page Objects | Testes |
+|--------|--------------|--------|
+| Selenium | `src/test/java/iscteiul/ista/blackbattleship/UserStory5..8.java` | `UserStory5Test..UserStory8Test.java` |
+| Selenide | `src/test/java/iscteiul/ista/blackbattleship/selenide122669/pages/UserStory5Page..UserStory8Page.java` | `src/test/java/iscteiul/ista/blackbattleship/selenide122669/UserStory5SelenideTest..UserStory8SelenideTest.java` |
+
+## 📊 Dimensão do código (contagem real, `wc -l`)
+
+| Suite | Page Objects | Testes | Total | Nº de testes |
+|-------|--------------|--------|-------|--------------|
+| Selenium (US5–US8) | 644 | 339 | **983** | 11 |
+| Selenide (US5–US8) | 592 | 382 | **974** | 11 |
+
+Ambas as versões partilham o utilitário `CookieBanner` (75 linhas), que trata do aviso de
+cookies OneTrust que intercepta os cliques.
+
+**Leitura:** os Page Objects Selenide são ~8% mais curtos (592 vs 644 linhas), mas as
+classes de teste são maiores porque levam as anotações Allure (`@Epic`, `@Feature`,
+`@Story`, `@Severity`, `@Description`) e o listener `AllureSelenide`. No total o ganho é
+marginal (−1%); o verdadeiro ganho está na legibilidade dos Page Objects e nos relatórios.
+
+## ✅ Resultado da execução (Chrome headless, 2026-12-04)
+
+| Suite | Testes | Passados |
+|-------|--------|----------|
+| Selenium (US5–US8) | 11 | 11 |
+| Selenide (US5–US8) | 11 | 11 |
+
+Relatório Allure gerado: `reports/TestSuite_122669_Selenide-2026-12-04` (11 testes, 0 falhas).
+
+## 🔄 Comparação ponto a ponto
+
+### 1. Gestão do WebDriver
+
+**Selenium** — em cada classe de teste:
+
+```java
+private WebDriver driver;
+
+@BeforeEach
+public void setUp() {
+    driver = new ChromeDriver();
+    driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+}
+
+@AfterEach
+public void tearDown() {
+    driver.quit();
+}
+```
+
+**Selenide** — só uma vez por classe:
+
+```java
+@BeforeAll
+public static void setUpAll() {
+    Configuration.browser = "chrome";
+    Configuration.browserSize = "1280x800";
+    Configuration.timeout = 15000;
+    SelenideLogger.addListener("AllureSelenide", new AllureSelenide());
+}
+
+@AfterEach
+public void tearDown() {
+    closeWebDriver();
+}
+```
+
+✅ Não há `driver.get(...)` nem `driver.quit()` espalhados pelo código; o browser e as
+esperas implícitas são geridos pelo Selenide.
+
+### 2. Abertura de página
+
+```java
+driver.get(GUIDES_URL);   // Selenium
+open(GUIDES_URL);         // Selenide
+```
+
+### 3. Esperas
+
+**Selenium** — espera explícita repetida em cada interação:
+
+```java
+WebElement email = wait.until(
+        ExpectedConditions.visibilityOfElementLocated(By.cssSelector(EMAIL_FIELD)));
+email.sendKeys(EMAIL);
+```
+
+**Selenide** — a espera está embutida na condição:
+
+```java
+emailField.shouldBe(visible).setValue(EMAIL);
+```
+
+✅ Em US6/US7 o Selenium usa `WebDriverWait` + `ExpectedConditions` em 6 métodos; a versão
+Selenide não tem uma única espera explícita — `shouldBe`, `shouldNotHave` e `$$(...)` já
+esperam até `Configuration.timeout`.
+
+### 4. Verificação de estado
+
+**Selenium** (US7) — comparação manual do atributo com espera própria:
+
+```java
+String before = cell.getAttribute("class");
+cell.click();
+wait.until(d -> !before.equals(cell.getAttribute("class")));
+```
+
+**Selenide**:
+
+```java
+String before = target.getAttribute("class");
+target.click();
+target.shouldNotHave(attribute("class", before));
+```
+
+✅ Mesma intenção, uma linha de espera em vez de um `wait.until` com lambda.
+
+### 5. Page Objects e `@FindBy`
+
+Ambas as versões usam `@FindBy` com os mesmos localizadores CSS/XPath
+(`.fc-cta-do-not-consent`, `.w-100:nth-child(2) > .btn .flex-grow-1`, `.cell-1-3 .circle`,
+`.hover`, `app-login-form input[type=email]`). A diferença é o tipo do campo:
+
+```java
+@FindBy(css = ".hover") private WebElement confirmButton;        // Selenium
+@FindBy(css = ".hover") public SelenideElement confirmButton;    // Selenide
+```
+
+✅ No Selenide o Page Object é instanciado com `page(UserStory6Page.class)`, que faz a
+injeção dos `@FindBy` (equivalente ao `PageFactory.initElements`), tal como pedido na ficha
+(POM + Page Factory).
+
+### 6. Relatórios
+
+**Selenium** — nenhum relatório; o resultado fica na consola do JUnit.
+
+**Selenide** — cada classe tem anotações Allure e o listener `AllureSelenide`:
+
+```java
+@Epic("Parte 1-B - Testes de aceitação")
+@Feature("US6 - Posicionamento de navios")
+@Story("Colocar e confirmar um navio")
+@Severity(SeverityLevel.NORMAL)
+@Description("Um navio é colocado numa célula e a posição é confirmada sem sair do jogo.")
+```
+
+✅ O AllureSelenide regista automaticamente cada passo (`open`, `click`, `shouldBe`) e
+guarda screenshot + page source em caso de falha — evidência que a versão Selenium não
+produz sem código adicional.
+
+## 🎯 Conclusões da suite 122669
+
+1. **Menos boilerplate nos Page Objects:** 52 linhas a menos nos Page Objects (−8%); no total as duas versões ficam praticamente iguais, porque o Selenide acrescenta as anotações Allure.
+2. **Zero esperas explícitas:** todas as sincronizações passam por `shouldBe`/`shouldNotHave`.
+3. **Page Factory nativo:** `page(Class)` substitui `PageFactory.initElements`.
+4. **Allure integrado:** anotações + listener dão passos, screenshots e severidade sem custo.
+5. **Localizadores iguais:** a migração não obrigou a reescrever seletores — só o tipo dos
+   campos e a forma de os usar; é o principal argumento a favor do POM.
+6. **Custo da migração:** baixo para Page Objects simples; a complexidade está toda nos
+   fluxos dinâmicos do jogo (US6/US7), que exigem esperas por mudança de estado — e é aí
+   que o `shouldNotHave(attribute(...))` do Selenide compensa.
+
