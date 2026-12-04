@@ -95,10 +95,10 @@ páginas reais do jogo. Cada US indica ator, ação, valor e critérios de aceit
 | US2 | Como jogador, quero procurar um adversário online aleatório na página do jogo (`https://papergames.io/en/battleship`), para disputar uma partida competitiva em tempo real. | Ao clicar na opção de jogar online, o sistema inicia a procura de um oponente e estabelece a ligação à partida. | 124359      | ✅ |
 | US3 | Como jogador, quero gerar um link de convite na página da Batalha Naval (`https://papergames.io/en/battleship`), para jogar diretamente contra um colega específico. | É gerado um URL único e copiável que permite a outro utilizador entrar diretamente na mesma sala de jogo. | 124359      | ✅ |
 | US4 | Como utilizador, quero definir ou editar o meu nome de jogador (nickname), para ser identificado nas partidas, nos torneios e nas tabelas de classificação. | O novo nickname é guardado com sucesso e passa a ser exibido na interface durante as partidas e no perfil. | 124359      | ✅ |
-| US5 | Como novo jogador, quero aceder aos guias e instruções do jogo (`https://papergames.io/docs/game-guides/`), para compreender a disposição dos navios e as regras específicas da Batalha Naval nesta plataforma. | A página de documentação abre corretamente e apresenta as regras detalhadas do jogo de Batalha Naval. | 122669      | ⬜ |
-| US6 | Como jogador, quero posicionar manualmente ou de forma aleatória os meus navios na grelha antes do início da batalha (`https://papergames.io/en/battleship`), para preparar a minha estratégia defensiva. | Os navios podem ser movidos, rodados ou distribuídos aleatoriamente dentro dos limites da grelha antes de confirmar o início da partida. | 122669      | ⬜ |
-| US7 | Como jogador, quero clicar nas coordenadas do tabuleiro adversário durante o meu turno (`https://papergames.io/en/battleship`), para tentar atingir e afundar a frota inimiga. | O clique numa célula válida regista o disparo e indica visualmente se foi água, acerto num navio ou navio afundado. | 122669      | ⬜ |
-| US8 | Como organizador, quero criar um campeonato configurado para o jogo Battleships (`https://papergames.io/en/t/create-tournament?game=Battleships`), para competir com vários jogadores simultaneamente. | O formulário de criação permite definir as regras do torneio de Battleships e gera uma página de competição ativa. | 122669      | ⬜ |
+| US5 | Como novo jogador, quero aceder aos guias e instruções do jogo (`https://papergames.io/docs/game-guides/`), para compreender a disposição dos navios e as regras específicas da Batalha Naval nesta plataforma. | A página de documentação abre corretamente e apresenta as regras detalhadas do jogo de Batalha Naval. | 122669      | ✅ |
+| US6 | Como jogador, quero posicionar manualmente ou de forma aleatória os meus navios na grelha antes do início da batalha (`https://papergames.io/en/battleship`), para preparar a minha estratégia defensiva. | Os navios podem ser movidos, rodados ou distribuídos aleatoriamente dentro dos limites da grelha antes de confirmar o início da partida. | 122669      | ✅ |
+| US7 | Como jogador, quero clicar nas coordenadas do tabuleiro adversário durante o meu turno (`https://papergames.io/en/battleship`), para tentar atingir e afundar a frota inimiga. | O clique numa célula válida regista o disparo e indica visualmente se foi água, acerto num navio ou navio afundado. | 122669      | ✅ |
+| US8 | Como organizador, quero criar um campeonato configurado para o jogo Battleships (`https://papergames.io/en/t/create-tournament?game=Battleships`), para competir com vários jogadores simultaneamente. | O formulário de criação permite definir as regras do torneio de Battleships e gera uma página de competição ativa. | 122669      | ✅ |
 | US9 | Como utilizador, quero aceder à lista dos meus torneios (`https://papergames.io/en/t/my-tournaments`), para acompanhar o estado e os resultados das competições em que participo. | A página apresenta os torneios criados ou em que o utilizador está inscrito, bem como o respetivo estado. | 87711       | ⬜ |
 | US10 | Como utilizador, quero visualizar os benefícios dos planos Plus e Gruppo (`https://papergames.io/en/pricing/plus`, `https://papergames.io/en/pricing/gruppo`), para avaliar funcionalidades adicionais na plataforma. | As páginas de subscrição apresentam claramente as vantagens e os valores de cada plano. | 87711       | ⬜ |
 | US11 | Como jogador, quero aceder à funcionalidade de chat (`https://papergames.io/en/chat`), para comunicar com outros utilizadores e amigos na plataforma. | A janela de conversação abre e permite enviar e visualizar mensagens de texto sem falhas. | 87711       | ⬜ |
@@ -166,6 +166,12 @@ allure open reports/UserStoryTest1-allure-report        # pré-visualizar
 No IntelliJ também se pode usar `Allure Report > Generate…` / `Generate On-The-Fly…` (plugin *Allure
 TestOps Support*).
 
+Relatórios já gerados:
+
+| Suite | Diretório |
+| --- | --- |
+| 122669 (Selenide) | `reports/TestSuite_122669_Selenide-2026-12-04` |
+
 ## Fluxo de trabalho (Git)
 
 1. **Issue** por *test suite*, aberto no repositório partilhado antes de começar.
@@ -191,9 +197,9 @@ Convenções de código:
 * [x] README, `docs/` e `.gitignore`
 * [ ] tabela de elementos do grupo preenchida
 * [ ] Product Backlog (US1..USn) escrito e revisto
-* [ ] cenários `.side` gravados no Selenium IDE
-* [ ] Page Object + Page Test das user stories (Parte 1-B)
-* [ ] bateria em Selenide + relatórios Allure em `reports/` (Parte 2)
+* [x] cenários `.side` gravados no Selenium IDE
+* [x] Page Object + Page Test das user stories (Parte 1-B)
+* [x] bateria em Selenide + relatórios Allure em `reports/` (Parte 2)
 * [ ] Issues, Pull Requests e *tag* finais
 * [ ] vídeo de demonstração publicado no YouTube
 
