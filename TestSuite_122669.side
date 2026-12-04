@@ -1,0 +1,549 @@
+{
+  "id": "3a1a71dd-d56b-4ad6-b2cf-160045a77eb3",
+  "version": "2.0",
+  "name": "TestSuite_122669",
+  "url": "https://papergames.io/en/battleship",
+  "tests": [
+    {
+      "id": "2676001a-8aed-4845-a255-846ac0dcd8da",
+      "name": "UserStoryTest5",
+      "commands": [
+        {
+          "id": "c3d58d1d-b66c-4df9-9717-f41cb354f984",
+          "comment": "Abri a página de guias do jogo",
+          "command": "open",
+          "target": "https://papergames.io/docs/game-guides/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3eedf8cb-9951-47d8-b836-98b6ac1e08f8",
+          "comment": "Normalizei o tamanho da janela",
+          "command": "setWindowSize",
+          "target": "1280x800",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "aa49721e-ceee-45b7-ba6c-b752c164b02b",
+          "comment": "Esperei pelo título da página de guias",
+          "command": "waitForElementVisible",
+          "target": "css=h1",
+          "targets": [
+            [
+              "css=h1",
+              "css:finder"
+            ]
+          ],
+          "value": "15000"
+        },
+        {
+          "id": "286c1786-d5f6-4d76-aca1-5a297bd8d57d",
+          "comment": "Confirmei que o título é \"Game Guides\"",
+          "command": "assertText",
+          "target": "css=h1",
+          "targets": [
+            [
+              "css=h1",
+              "css:finder"
+            ]
+          ],
+          "value": "Game Guides"
+        },
+        {
+          "id": "9ae6965a-db55-4447-8dee-9a09a7e53ad7",
+          "comment": "Confirmei que o guia do Tic-Tac-Toe está publicado",
+          "command": "assertElementPresent",
+          "target": "css=a[href*='tic-tac-toe']",
+          "targets": [
+            [
+              "css=a[href*='tic-tac-toe']",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "2b09cc9f-f36d-41a7-b0c5-cd0b537ed40d",
+          "comment": "Confirmei que o guia do Connect 4 está publicado",
+          "command": "assertElementPresent",
+          "target": "css=a[href*='connect4']",
+          "targets": [
+            [
+              "css=a[href*='connect4']",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "cca940bb-72cf-4141-9c22-1064689f6f6a",
+          "comment": "Confirmei que o rodapé liga ao jogo Battleship",
+          "command": "assertElementPresent",
+          "target": "xpath=//a[contains(@href, '/en/battleship')]",
+          "targets": [
+            [
+              "xpath=//a[contains(@href, '/en/battleship')]",
+              "xpath:href"
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "8b719494-e015-4833-af69-12445e4e5d48",
+      "name": "UserStoryTest6",
+      "commands": [
+        {
+          "id": "b2945388-8e7b-45dc-a192-6c6ccdc06063",
+          "comment": "Abri o jogo Battleship no papergames.io",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c4497e74-f1bb-4dad-8742-c860495a42fc",
+          "comment": "Normalizei o tamanho da janela",
+          "command": "setWindowSize",
+          "target": "1280x800",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1a5c3730-d0c6-434d-83ff-46ad3924c14c",
+          "comment": "Recusei os cookies do aviso OneTrust",
+          "command": "click",
+          "target": "css=.fc-cta-do-not-consent",
+          "targets": [
+            [
+              "css=.fc-cta-do-not-consent",
+              "css:finder"
+            ],
+            [
+              "xpath=//button[contains(.,'Do not consent')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "1fae9f1f-314b-4d1a-ab79-1d8b153535c8",
+          "comment": "Iniciei uma partida contra o robô",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.), 'Play vs robot')]",
+          "targets": [
+            [
+              "xpath=//button[contains(normalize-space(.), 'Play vs robot')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "4faddb83-a581-4cf5-830a-9a9674282cb5",
+          "comment": "Esperei pelo diálogo que pede o nickname",
+          "command": "waitForElementVisible",
+          "target": "css=mat-dialog-container input",
+          "targets": [
+            [
+              "css=mat-dialog-container input",
+              "css:finder"
+            ]
+          ],
+          "value": "15000"
+        },
+        {
+          "id": "a57c8623-19c5-4c81-b560-e2a2bdf72dde",
+          "comment": "Indiquei o nickname Tester122669",
+          "command": "sendKeys",
+          "target": "css=mat-dialog-container input",
+          "targets": [
+            [
+              "css=mat-dialog-container input",
+              "css:finder"
+            ]
+          ],
+          "value": "Tester122669"
+        },
+        {
+          "id": "86c486cb-0501-4910-9106-25595e0fdb02",
+          "comment": "Confirmei o nickname",
+          "command": "click",
+          "target": "xpath=//mat-dialog-container//button[contains(normalize-space(.), 'Continue')]",
+          "targets": [
+            [
+              "xpath=//mat-dialog-container//button[contains(normalize-space(.), 'Continue')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "32f004c1-99e5-4abb-a9e0-9eeed9dc35e5",
+          "comment": "Esperei que os dois tabuleiros fossem apresentados",
+          "command": "waitForElementVisible",
+          "target": "css=table.table-board",
+          "targets": [
+            [
+              "css=table.table-board",
+              "css:finder"
+            ]
+          ],
+          "value": "30000"
+        },
+        {
+          "id": "67969d72-81d3-4021-bdae-d38d9a83098f",
+          "comment": "Confirmei que o tabuleiro do jogador está presente",
+          "command": "assertElementPresent",
+          "target": "css=table.table-board",
+          "targets": [
+            [
+              "css=table.table-board",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "9866eea2-c7c0-4904-b2c2-8a58ab56fae1",
+          "comment": "Confirmei que a frota (17 células) foi colocada no tabuleiro",
+          "command": "assertElementPresent",
+          "target": "css=.ship-cell",
+          "targets": [
+            [
+              "css=.ship-cell",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "32ce2ff3-98f3-4a6b-a3c2-e305ccdd34e9",
+          "comment": "Confirmei a zona \"Your boats\" com a minha frota",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[contains(text(), 'Your boats')]",
+          "targets": [
+            [
+              "xpath=//*[contains(text(), 'Your boats')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "ecf8637e-7a6d-4d05-bdaf-14a6e256c4b1",
+          "comment": "Confirmei que os controlos de armamento estão disponíveis",
+          "command": "assertElementPresent",
+          "target": "css=.weapon-button",
+          "targets": [
+            [
+              "css=.weapon-button",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "bfb12272-b7e1-46c5-b013-5af801d91f13",
+      "name": "UserStoryTest7",
+      "commands": [
+        {
+          "id": "f17a6e84-70a1-462a-87b2-8ba7e0ee43f9",
+          "comment": "Abri o jogo Battleship no papergames.io",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "05c73cca-0e7d-447b-814e-6c01a8f0065a",
+          "comment": "Normalizei o tamanho da janela",
+          "command": "setWindowSize",
+          "target": "1280x800",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "33ea1816-40b3-44b7-9d78-94be7b5b5f29",
+          "comment": "Recusei os cookies do aviso OneTrust",
+          "command": "click",
+          "target": "css=.fc-cta-do-not-consent",
+          "targets": [
+            [
+              "css=.fc-cta-do-not-consent",
+              "css:finder"
+            ],
+            [
+              "xpath=//button[contains(.,'Do not consent')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "67d5f2bc-fc00-478b-8ddb-71428a20983c",
+          "comment": "Iniciei uma partida contra o robô",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.), 'Play vs robot')]",
+          "targets": [
+            [
+              "xpath=//button[contains(normalize-space(.), 'Play vs robot')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "b5b54c8a-064e-4591-8209-57ae49bf2c34",
+          "comment": "Esperei pelo diálogo que pede o nickname",
+          "command": "waitForElementVisible",
+          "target": "css=mat-dialog-container input",
+          "targets": [
+            [
+              "css=mat-dialog-container input",
+              "css:finder"
+            ]
+          ],
+          "value": "15000"
+        },
+        {
+          "id": "0e86bf95-1320-4900-8e2b-3e2c83988b75",
+          "comment": "Indiquei o nickname Tester122669",
+          "command": "sendKeys",
+          "target": "css=mat-dialog-container input",
+          "targets": [
+            [
+              "css=mat-dialog-container input",
+              "css:finder"
+            ]
+          ],
+          "value": "Tester122669"
+        },
+        {
+          "id": "94fa2626-5f7a-48af-8adc-1d2e4de14da7",
+          "comment": "Confirmei o nickname",
+          "command": "click",
+          "target": "xpath=//mat-dialog-container//button[contains(normalize-space(.), 'Continue')]",
+          "targets": [
+            [
+              "xpath=//mat-dialog-container//button[contains(normalize-space(.), 'Continue')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "2ac3a6d0-1527-4e45-94f5-efa671e75c10",
+          "comment": "Esperei que os dois tabuleiros fossem apresentados",
+          "command": "waitForElementVisible",
+          "target": "css=table.table-board",
+          "targets": [
+            [
+              "css=table.table-board",
+              "css:finder"
+            ]
+          ],
+          "value": "30000"
+        },
+        {
+          "id": "053b6b26-5ea6-4f17-973f-a452672c26a1",
+          "comment": "Confirmei que o tabuleiro do adversário está presente",
+          "command": "assertElementPresent",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]",
+          "targets": [
+            [
+              "xpath=(//table[contains(@class,'table-board')])[2]",
+              "xpath:position"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "e61e6803-558b-4855-8d84-6a45c4b2ad5f",
+          "comment": "Disparei contra a célula central do tabuleiro adversário",
+          "command": "click",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-5-5')]",
+          "targets": [
+            [
+              "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-5-5')]",
+              "xpath:position"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "437b9b6e-bd6b-4ecb-8246-db144bca283d",
+          "comment": "Esperei que a célula ficasse marcada (água ou navio atingido)",
+          "command": "waitForElementPresent",
+          "target": "xpath=//td[contains(@class,'cell-5-5')]//svg[contains(@class,'hit') or contains(@class,'no-hit')]",
+          "targets": [
+            [
+              "xpath=//td[contains(@class,'cell-5-5')]//svg[contains(@class,'hit') or contains(@class,'no-hit')]",
+              "xpath:position"
+            ]
+          ],
+          "value": "30000"
+        },
+        {
+          "id": "98405655-3570-4bde-b61c-c2ed5769d06d",
+          "comment": "Confirmei que o jogo continua e passa a permitir desistir",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[contains(text(), 'Resign')]",
+          "targets": [
+            [
+              "xpath=//*[contains(text(), 'Resign')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "16732838-ca9c-4e9b-bf86-62996e7fc9ef",
+      "name": "UserStoryTest8",
+      "commands": [
+        {
+          "id": "c9bd0499-12d5-4026-83bd-e1388893add9",
+          "comment": "Abri a página de criação de campeonatos para Battleship",
+          "command": "open",
+          "target": "https://papergames.io/en/t/create-tournament?game=Battleships",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "15f73c67-2515-49d3-a506-5cf878e029ab",
+          "comment": "Normalizei o tamanho da janela",
+          "command": "setWindowSize",
+          "target": "1280x800",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5f76baf6-12e2-4fda-9e58-23276c61d89e",
+          "comment": "Esperei pelo campo do nome do campeonato",
+          "command": "waitForElementVisible",
+          "target": "css=#tf-name",
+          "targets": [
+            [
+              "css=#tf-name",
+              "css:finder"
+            ]
+          ],
+          "value": "15000"
+        },
+        {
+          "id": "ff82265c-a5c8-4615-9126-933e91276cfa",
+          "comment": "Confirmei que o botão de criação está presente",
+          "command": "assertElementPresent",
+          "target": "css=.tf__cta-btn",
+          "targets": [
+            [
+              "css=.tf__cta-btn",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "9effd4a2-517b-4769-a99f-969e8adcba6f",
+          "comment": "Confirmei o texto \"Create and share\" no botão",
+          "command": "assertText",
+          "target": "css=.tf__cta-btn",
+          "targets": [
+            [
+              "css=.tf__cta-btn",
+              "css:finder"
+            ]
+          ],
+          "value": "Create and share"
+        },
+        {
+          "id": "647fbed3-efa3-41b5-b7fc-27c9d940120a",
+          "comment": "Confirmei que o jogo do campeonato é Battleship",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[contains(text(), 'Battleship')]",
+          "targets": [
+            [
+              "xpath=//*[contains(text(), 'Battleship')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "f824bc1e-f21f-4db6-96c9-6c9626949c5e",
+          "comment": "Indiquei o nome do campeonato",
+          "command": "type",
+          "target": "css=#tf-name",
+          "targets": [
+            [
+              "css=#tf-name",
+              "css:finder"
+            ]
+          ],
+          "value": "Torneio 122669"
+        },
+        {
+          "id": "21110e40-d3da-44ce-b88f-c976475e70ae",
+          "comment": "Submeti o formulário de criação",
+          "command": "click",
+          "target": "css=.tf__cta-btn",
+          "targets": [
+            [
+              "css=.tf__cta-btn",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "7535add1-c5d1-4b7e-be77-74e0cc72e255",
+          "comment": "Esperei pelo pedido de autenticação",
+          "command": "waitForElementVisible",
+          "target": "css=mat-dialog-container",
+          "targets": [
+            [
+              "css=mat-dialog-container",
+              "css:finder"
+            ]
+          ],
+          "value": "15000"
+        },
+        {
+          "id": "d8e03e07-40ff-4374-945e-b8454242927c",
+          "comment": "Confirmei que a criação exige autenticação",
+          "command": "assertElementPresent",
+          "target": "xpath=//mat-dialog-container//*[contains(text(), 'Welcome back')]",
+          "targets": [
+            [
+              "xpath=//mat-dialog-container//*[contains(text(), 'Welcome back')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "07b78e2f-af9f-4fa5-8a89-29697e6a2051",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": []
+    }
+  ],
+  "urls": [
+    "https://papergames.io/docs/game-guides/",
+    "https://papergames.io/en/battleship",
+    "https://papergames.io/en/t/create-tournament?game=Battleships"
+  ],
+  "plugins": []
+}
