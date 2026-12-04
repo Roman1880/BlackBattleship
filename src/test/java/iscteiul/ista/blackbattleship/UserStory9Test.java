@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * Testes JUnit da User Story 9.
  * Verifica a navegação para "My tournaments".
+ * Inclui a recusa das cookies e o login antes da ação principal.
  */
 public class UserStory9Test {
     private WebDriver driver;
@@ -21,10 +22,12 @@ public class UserStory9Test {
         page = new UserStory9(driver);
     }
 
-    /** Abre o jogo e acede à página "My tournaments". */
+    /** Abre o jogo, recusa cookies, faz login e acede à página "My tournaments". */
     @Test
     void testUserStory9() {
         page.openGame();
+        page.rejectCookies();
+        page.login();
         page.openMyTournaments();
         assertTrue(page.isMyTournamentsPageOpen(),
                 "Não foi aberta a página My tournaments.");

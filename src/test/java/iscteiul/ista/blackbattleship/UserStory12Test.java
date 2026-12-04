@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * Testes JUnit da User Story 12.
  * Verifica a navegação para o histórico de jogos ("History").
+ * Inclui a recusa das cookies e o login antes da ação principal.
  */
 public class UserStory12Test {
     private WebDriver driver;
@@ -21,10 +22,12 @@ public class UserStory12Test {
         page = new UserStory12(driver);
     }
 
-    /** Abre o jogo, seleciona History e verifica o endereço de destino. */
+    /** Abre o jogo, recusa cookies, faz login, seleciona History e verifica o destino. */
     @Test
     void testUserStory12() {
         page.openGame();
+        page.rejectCookies();
+        page.login();
         page.openHistory();
         assertTrue(page.isHistoryPageOpen(),
                 "Não foi aberta a página History.");

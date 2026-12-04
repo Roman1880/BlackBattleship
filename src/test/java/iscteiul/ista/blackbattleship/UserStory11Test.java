@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * Testes JUnit da User Story 11.
  * Verifica se a opção "Messaging" está disponível e permite selecioná-la.
+ * Inclui a recusa das cookies e o login antes da ação principal.
  */
 public class UserStory11Test {
     private WebDriver driver;
@@ -21,10 +22,12 @@ public class UserStory11Test {
         page = new UserStory11(driver);
     }
 
-    /** Abre o jogo, confirma a visibilidade de Messaging e clica na opção. */
+    /** Abre o jogo, recusa cookies, faz login, confirma Messaging e clica na opção. */
     @Test
     void testUserStory11() {
         page.openGame();
+        page.rejectCookies();
+        page.login();
         assertTrue(page.isMessagingVisible(),
                 "A opção Messaging não está visível.");
         page.openMessaging();
