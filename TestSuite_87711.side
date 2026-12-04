@@ -1,0 +1,527 @@
+{
+  "id": "0c83c764-515b-4d59-b06c-70f5b5927031",
+  "version": "2.0",
+  "name": "TestSuite_87711",
+  "url": "https://papergames.io/en/battleship",
+  "tests": [{
+    "id": "1be0c5e5-10ef-4701-8c81-db0220dffc07",
+    "name": "UserStoryTest12",
+    "commands": [{
+      "id": "21364805-6b65-49a1-91c6-2322d1e6d003",
+      "comment": "Abri o site",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "99ee7631-3ad3-42a5-8252-a8858b15ac0e",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1228x696",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "efb11fb3-3886-4205-a534-07228ef8b221",
+      "comment": "Recusei as cookies",
+      "command": "click",
+      "target": "css=.fc-cta-do-not-consent",
+      "targets": [
+        ["css=.fc-cta-do-not-consent", "css:finder"],
+        ["xpath=//button[2]", "xpath:position"],
+        ["xpath=//button[contains(.,'Do not consent')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "601f5a02-55a9-4a0a-8e65-c2932fb68f10",
+      "comment": "Carreguei em Login",
+      "command": "click",
+      "target": "css=.btn-outline-dark",
+      "targets": [
+        ["css=.btn-outline-dark", "css:finder"],
+        ["xpath=//span/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Login')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "ccde0cc7-bcd1-41b7-ab0a-139f83074356",
+      "comment": "Esperei pelo diálogo de login",
+      "command": "waitForElementVisible",
+      "target": "css=app-login-form input[type='email']",
+      "targets": [
+        ["css=app-login-form input[type='email']", "css:finder"]
+      ],
+      "value": "10000"
+    }, {
+      "id": "357d6653-b95b-4b62-bbb8-f892c6fc8bdb",
+      "comment": "Preenchi o email",
+      "command": "sendKeys",
+      "target": "css=app-login-form input[type='email']",
+      "targets": [
+        ["css=app-login-form input[type='email']", "css:finder"]
+      ],
+      "value": "th1s1sab0tacc0unt@gmail.com"
+    }, {
+      "id": "66ea7b6b-0d91-4f14-b5e7-aeb441ef57c4",
+      "comment": "Cliquei no campo da password",
+      "command": "click",
+      "target": "xpath=//app-login-form//mat-label[contains(.,'Password')]",
+      "targets": [
+        ["xpath=//app-login-form//mat-label[contains(.,'Password')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "59aa9e61-a3c8-4651-a2bf-1bd5e7fb05be",
+      "comment": "Preenchi a password",
+      "command": "sendKeys",
+      "target": "css=app-login-form input[type='password']",
+      "targets": [
+        ["css=app-login-form input[type='password']", "css:finder"]
+      ],
+      "value": "qwe123!\"#"
+    }, {
+      "id": "bd0986c7-77c1-4e2b-8775-9a0f85c5b173",
+      "comment": "Cliquei fora do campo",
+      "command": "click",
+      "target": "css=div:nth-child(4) .mat-mdc-form-field-subscript-wrapper",
+      "targets": [
+        ["css=div:nth-child(4) .mat-mdc-form-field-subscript-wrapper", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-sign-up-dialog/app-dialog-layout/div/section/div/div/app-sign-up/div/app-login-form/form/div[3]/mat-form-field/div[2]", "xpath:idRelative"],
+        ["xpath=//div[3]/mat-form-field/div[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "a9aed38c-f840-4aa3-9c6d-55e2fbdad3c6",
+      "comment": "Voltei ao topo da página",
+      "command": "runScript",
+      "target": "window.scrollTo(0,0)",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "269b9bce-ee75-4b5a-8afe-9124f4efb033",
+      "comment": "Submeti o login",
+      "command": "click",
+      "target": "css=.w-100:nth-child(1) > .btn-secondary > .front",
+      "targets": [
+        ["css=.w-100:nth-child(1) > .btn-secondary > .front", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-sign-up-dialog/app-dialog-layout/div/section/div/div/app-sign-up/div/app-login-form/form/div[4]/app-juicy-button/button/span[2]", "xpath:idRelative"],
+        ["xpath=//div[4]/app-juicy-button/button/span[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "2b56bad4-33d6-485b-b0a5-f59d57234bd5",
+      "comment": "Abri o histórico de jogos",
+      "command": "click",
+      "target": "linkText=History",
+      "targets": [
+        ["linkText=History", "linkText"],
+        ["css=.cdk-focused", "css:finder"],
+        ["xpath=//a[contains(@href, '/en/match-history')]", "xpath:href"],
+        ["xpath=//li[3]/a", "xpath:position"],
+        ["xpath=//a[contains(.,'History')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "3c156be6-d426-4ccc-ac15-590bc36e06e8",
+    "name": "UserStoryTest10",
+    "commands": [{
+      "id": "f8463497-deb4-4d81-a497-333ad4d9592b",
+      "comment": "Abri o site",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "900c8092-189f-4f16-9d9b-1d97ae059d95",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1228x696",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "51bd0f9f-95e6-40cd-b250-289804414441",
+      "comment": "Recusei as cookies",
+      "command": "click",
+      "target": "css=.fc-cta-do-not-consent",
+      "targets": [
+        ["css=.fc-cta-do-not-consent", "css:finder"],
+        ["xpath=//button[2]", "xpath:position"],
+        ["xpath=//button[contains(.,'Do not consent')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "7e7ad969-cab7-443b-99aa-934a1b2bbd1e",
+      "comment": "Carreguei em Login",
+      "command": "click",
+      "target": "css=.btn-outline-dark",
+      "targets": [
+        ["css=.btn-outline-dark", "css:finder"],
+        ["xpath=//span/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Login')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "17c29edc-8f74-421c-9d8f-aef666ffd167",
+      "comment": "Esperei pelo diálogo de login",
+      "command": "waitForElementVisible",
+      "target": "css=app-login-form input[type='email']",
+      "targets": [
+        ["css=app-login-form input[type='email']", "css:finder"]
+      ],
+      "value": "10000"
+    }, {
+      "id": "fc002e0e-0ebe-4807-b610-f166802d1fe4",
+      "comment": "Preenchi o email",
+      "command": "sendKeys",
+      "target": "css=app-login-form input[type='email']",
+      "targets": [
+        ["css=app-login-form input[type='email']", "css:finder"]
+      ],
+      "value": "th1s1sab0tacc0unt@gmail.com"
+    }, {
+      "id": "dd549d67-cae7-405b-a920-550e0dc082e7",
+      "comment": "Cliquei no campo da password",
+      "command": "click",
+      "target": "xpath=//app-login-form//mat-label[contains(.,'Password')]",
+      "targets": [
+        ["xpath=//app-login-form//mat-label[contains(.,'Password')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "49aa1ee4-3b3a-4a97-bf6f-59a67072b0fa",
+      "comment": "Preenchi a password",
+      "command": "sendKeys",
+      "target": "css=app-login-form input[type='password']",
+      "targets": [
+        ["css=app-login-form input[type='password']", "css:finder"]
+      ],
+      "value": "qwe123!\"#"
+    }, {
+      "id": "3799db71-23bb-4e90-9055-07859df6a331",
+      "comment": "Cliquei fora do campo",
+      "command": "click",
+      "target": "css=div:nth-child(4) .mat-mdc-form-field-subscript-wrapper",
+      "targets": [
+        ["css=div:nth-child(4) .mat-mdc-form-field-subscript-wrapper", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-sign-up-dialog/app-dialog-layout/div/section/div/div/app-sign-up/div/app-login-form/form/div[3]/mat-form-field/div[2]", "xpath:idRelative"],
+        ["xpath=//div[3]/mat-form-field/div[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "394bbc98-6781-4478-a2a1-7ba6cabfe964",
+      "comment": "Voltei ao topo da página",
+      "command": "runScript",
+      "target": "window.scrollTo(0,0)",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "a258b3e2-25ac-484e-bd21-075ae4ff65c2",
+      "comment": "Submeti o login",
+      "command": "click",
+      "target": "css=.w-100:nth-child(1) > .btn-secondary > .front",
+      "targets": [
+        ["css=.w-100:nth-child(1) > .btn-secondary > .front", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-sign-up-dialog/app-dialog-layout/div/section/div/div/app-sign-up/div/app-login-form/form/div[4]/app-juicy-button/button/span[2]", "xpath:idRelative"],
+        ["xpath=//div[4]/app-juicy-button/button/span[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "38dcca5f-3955-498f-b1ff-b2b80d01bb78",
+      "comment": "Carreguei no \"Remove ads\"",
+      "command": "click",
+      "target": "css=.col-md-6:nth-child(3) > div:nth-child(2) > .text-reset",
+      "targets": [
+        ["css=.col-md-6:nth-child(3) > div:nth-child(2) > .text-reset", "css:finder"],
+        ["xpath=//a[contains(text(),'Remove ads')]", "xpath:link"],
+        ["xpath=(//a[contains(@href, '/en/pricing/plus')])[2]", "xpath:href"],
+        ["xpath=//div[3]/div[2]/a", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "45b32a9c-f713-4dc9-a135-ac22b5e7eb6e",
+      "comment": "Abri a tab lateral",
+      "command": "click",
+      "target": "css=.fa-angles-right",
+      "targets": [
+        ["css=.fa-angles-right", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "eb3d784d-7806-4a0e-adfc-347fffc9b2f4",
+      "comment": "Carreguei no \"Pricing\" na secção \"Gruppo\"",
+      "command": "click",
+      "target": "xpath=//span[contains(.,'Pricing')]",
+      "targets": [
+        ["css=.cdk-focused > .hide-if-collapsed", "css:finder"],
+        ["xpath=//ul[3]/li[3]/a/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Pricing')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "587bf25c-e1cb-428b-9112-00175324dbed",
+      "comment": "Carreguei na tab lateral",
+      "command": "click",
+      "target": "css=.fa-angles-right",
+      "targets": [
+        ["css=.fa-angles-right", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "3a7703a4-06c9-4aed-84a2-101f02dfaa13",
+      "comment": "Carreguei no \"API\" na secção \"Pricing\"",
+      "command": "click",
+      "target": "linkText=API",
+      "targets": [
+        ["linkText=API", "linkText"],
+        ["css=.nav:nth-child(6) a", "css:finder"],
+        ["xpath=//a[contains(text(),'API')]", "xpath:link"],
+        ["xpath=//a[contains(@href, '/en/pricing/games-as-a-service')]", "xpath:href"],
+        ["xpath=//ul[6]/li/a", "xpath:position"],
+        ["xpath=//a[contains(.,'API')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "6b4ef813-b588-4c76-bce9-ab79a884a261",
+    "name": "UserStoryTest11",
+    "commands": [{
+      "id": "eacfb94e-5206-4c90-a85f-5a8c91c88bff",
+      "comment": "Abri o site",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "ccc076b5-eeb7-4cc4-8682-185c0160cda6",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1228x681",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "e0eb1973-0ceb-4058-b8fa-88dea6b0c626",
+      "comment": "Recusei as cookies",
+      "command": "click",
+      "target": "css=.fc-cta-do-not-consent",
+      "targets": [
+        ["css=.fc-cta-do-not-consent", "css:finder"],
+        ["xpath=//button[2]", "xpath:position"],
+        ["xpath=//button[contains(.,'Do not consent')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "60f86753-06af-428b-af22-7d68e4ca58be",
+      "comment": "Carreguei em Login",
+      "command": "click",
+      "target": "css=.btn-outline-dark",
+      "targets": [
+        ["css=.btn-outline-dark", "css:finder"],
+        ["xpath=//span/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Login')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "a65b091e-63f2-4ffa-8bcc-ca8f57222e03",
+      "comment": "Esperei pelo diálogo de login",
+      "command": "waitForElementVisible",
+      "target": "css=app-login-form input[type='email']",
+      "targets": [
+        ["css=app-login-form input[type='email']", "css:finder"]
+      ],
+      "value": "10000"
+    }, {
+      "id": "64356d4f-f631-41f8-aa87-cb69842eb116",
+      "comment": "Preenchi o email",
+      "command": "sendKeys",
+      "target": "css=app-login-form input[type='email']",
+      "targets": [
+        ["css=app-login-form input[type='email']", "css:finder"]
+      ],
+      "value": "th1s1sab0tacc0unt@gmail.com"
+    }, {
+      "id": "9cb0b6e5-6cd5-4164-b81c-57504e083fb3",
+      "comment": "Cliquei no campo da password",
+      "command": "click",
+      "target": "xpath=//app-login-form//mat-label[contains(.,'Password')]",
+      "targets": [
+        ["xpath=//app-login-form//mat-label[contains(.,'Password')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "d382cb78-3e09-4267-9be6-8cda78381b71",
+      "comment": "Preenchi a password",
+      "command": "sendKeys",
+      "target": "css=app-login-form input[type='password']",
+      "targets": [
+        ["css=app-login-form input[type='password']", "css:finder"]
+      ],
+      "value": "qwe123!\"#"
+    }, {
+      "id": "86c454c2-8784-407f-b272-5495661975fa",
+      "comment": "Cliquei fora do campo",
+      "command": "click",
+      "target": "css=div:nth-child(4) .mat-mdc-form-field-subscript-wrapper",
+      "targets": [
+        ["css=div:nth-child(4) .mat-mdc-form-field-subscript-wrapper", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-sign-up-dialog/app-dialog-layout/div/section/div/div/app-sign-up/div/app-login-form/form/div[3]/mat-form-field/div[2]", "xpath:idRelative"],
+        ["xpath=//div[3]/mat-form-field/div[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "9db6b0e5-06fe-48f3-8800-98580b913ba9",
+      "comment": "Voltei ao topo da página",
+      "command": "runScript",
+      "target": "window.scrollTo(0,0)",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "42ef8581-4071-4d2f-b2a6-6c3b816a3000",
+      "comment": "Submeti o login",
+      "command": "click",
+      "target": "css=.w-100:nth-child(1) > .btn-secondary > .front",
+      "targets": [
+        ["css=.w-100:nth-child(1) > .btn-secondary > .front", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-sign-up-dialog/app-dialog-layout/div/section/div/div/app-sign-up/div/app-login-form/form/div[4]/app-juicy-button/button/span[2]", "xpath:idRelative"],
+        ["xpath=//div[4]/app-juicy-button/button/span[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "624b7eb4-3980-4bbb-bd9c-de513f97108d",
+      "comment": "Carreguei nas mensagens",
+      "command": "click",
+      "target": "css=.align-items-center > .hide-if-collapsed",
+      "targets": [
+        ["css=.align-items-center > .hide-if-collapsed", "css:finder"],
+        ["xpath=//a/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Messaging')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "33007835-4cb8-45eb-93c2-f07b02ad85ff",
+    "name": "UserTestStory9",
+    "commands": [{
+      "id": "dcc0594b-4bc7-4e75-a10e-5ddd695c5dbb",
+      "comment": "Abri o site",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "513d6b39-8671-4fd3-8e76-51706660c6d8",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1231x686",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "bbe813e6-a05c-4ea7-8c09-85c1af8a060f",
+      "comment": "Recusei as cookies",
+      "command": "click",
+      "target": "css=.fc-cta-do-not-consent",
+      "targets": [
+        ["css=.fc-cta-do-not-consent", "css:finder"],
+        ["xpath=//button[2]", "xpath:position"],
+        ["xpath=//button[contains(.,'Do not consent')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "4e8cd304-d00f-4b77-a4f7-f63a8d15f147",
+      "comment": "Carreguei em Login",
+      "command": "click",
+      "target": "css=.btn-outline-dark",
+      "targets": [
+        ["css=.btn-outline-dark", "css:finder"],
+        ["xpath=//span/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Login')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "7b8d152a-d045-4e10-bbfd-5665770f1bb0",
+      "comment": "Esperei pelo diálogo de login",
+      "command": "waitForElementVisible",
+      "target": "css=app-login-form input[type='email']",
+      "targets": [
+        ["css=app-login-form input[type='email']", "css:finder"]
+      ],
+      "value": "10000"
+    }, {
+      "id": "46bd81ab-a46f-49be-9b3f-6c02f0e1117e",
+      "comment": "Preenchi o email",
+      "command": "sendKeys",
+      "target": "css=app-login-form input[type='email']",
+      "targets": [
+        ["css=app-login-form input[type='email']", "css:finder"]
+      ],
+      "value": "th1s1sab0tacc0unt@gmail.com"
+    }, {
+      "id": "9ef707c9-55cd-4373-9f86-da360928b8e0",
+      "comment": "Cliquei no campo da password",
+      "command": "click",
+      "target": "xpath=//app-login-form//mat-label[contains(.,'Password')]",
+      "targets": [
+        ["xpath=//app-login-form//mat-label[contains(.,'Password')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "8eb41094-4deb-4e51-a34e-ffc8d20504dc",
+      "comment": "Preenchi a password",
+      "command": "sendKeys",
+      "target": "css=app-login-form input[type='password']",
+      "targets": [
+        ["css=app-login-form input[type='password']", "css:finder"]
+      ],
+      "value": "qwe123!\"#"
+    }, {
+      "id": "ad2bb4ab-0623-4ea2-8b7e-07edaf65062f",
+      "comment": "Cliquei fora do campo",
+      "command": "click",
+      "target": "css=div:nth-child(4) .mat-mdc-form-field-subscript-wrapper",
+      "targets": [
+        ["css=div:nth-child(4) .mat-mdc-form-field-subscript-wrapper", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-sign-up-dialog/app-dialog-layout/div/section/div/div/app-sign-up/div/app-login-form/form/div[3]/mat-form-field/div[2]", "xpath:idRelative"],
+        ["xpath=//div[3]/mat-form-field/div[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "da18dfa2-e595-4d88-ab93-e7b939b77233",
+      "comment": "Voltei ao topo da página",
+      "command": "runScript",
+      "target": "window.scrollTo(0,0)",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "1465137d-62a4-4c66-9598-b5e06eafa8a9",
+      "comment": "Submeti o login",
+      "command": "click",
+      "target": "css=.w-100:nth-child(1) > .btn-secondary > .front",
+      "targets": [
+        ["css=.w-100:nth-child(1) > .btn-secondary > .front", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-sign-up-dialog/app-dialog-layout/div/section/div/div/app-sign-up/div/app-login-form/form/div[4]/app-juicy-button/button/span[2]", "xpath:idRelative"],
+        ["xpath=//div[4]/app-juicy-button/button/span[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "26250ee4-d782-4978-9962-8f84933a525f",
+      "comment": "Carreguei no histórico de torneios",
+      "command": "click",
+      "target": "xpath=//span[contains(.,'My tournaments')]",
+      "targets": [
+        ["css=.cdk-focused > .hide-if-collapsed", "css:finder"],
+        ["xpath=//ul[2]/li[2]/a/span", "xpath:position"],
+        ["xpath=//span[contains(.,'My tournaments')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "9d0af381-b7ec-4a63-840a-6f7062a4ca01",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": []
+  }],
+  "urls": ["https://papergames.io/en/battleship"],
+  "plugins": []
+}
