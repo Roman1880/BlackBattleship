@@ -218,3 +218,10 @@ No entanto, durante a execução automatizada via JUnit / Maven (`FirefoxDriver`
 * **Testes falhados (`UserStory1SelenideTest` e `UserStory3SelenideTest`):**
   * Em `UserStory1SelenideTest` (`testPlayAgainstRobot`), ocorre `Element not found {.cell-1-3 .circle}` (*Timeout: 4 s*), pois o tabuleiro de posicionamento da frota não é carregado sem a autenticação prévia de convidado.
   * Em `UserStory3SelenideTest` (`testInviteFriendWithLink`), ocorre `Element not found {.fa-copy}` (*Timeout: 4 s*), uma vez que o ecrã de partilha de convite (ícone de copiar link) não é apresentado antes de introduzir um *nickname*.
+ 
+
+## Vídeo de Demonstração (Ficha 5)
+
+A demonstração da execução dos testes automatizados (Selenium WebDriver e Selenide) e dos respetivos relatórios Allure encontra-se disponível no seguinte vídeo:
+
+* **Vídeo de Demonstração (YouTube):** [Assistir à demonstração no YouTube](https://youtu.be/q3Vzt6Qjvls)
