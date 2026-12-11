@@ -3,7 +3,7 @@
 # ---------------------------------------------------------------------------
 # 1. Build — compila e empacota a aplicação com Maven dentro da imagem
 # ---------------------------------------------------------------------------
-FROM eclipse-temurin:23-jdk-alpine AS build
+FROM eclipse-temurin:25-jdk-alpine AS build
 
 WORKDIR /build
 
@@ -24,7 +24,7 @@ RUN mvn -B -ntp clean package -DskipTests \
 # ---------------------------------------------------------------------------
 # 2. Runtime — só o JRE e o jar, sem Maven nem código-fonte
 # ---------------------------------------------------------------------------
-FROM eclipse-temurin:23-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 
 RUN addgroup -S app && adduser -S -G app app
 
