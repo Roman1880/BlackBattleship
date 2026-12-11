@@ -1,0 +1,18 @@
+# Contexto de build enxuto: nada disto é necessário para compilar a aplicação.
+.git
+.github
+.gitignore
+.idea
+.mvn
+build
+target
+docs
+reports
+allure-results
+*.side
+browsers.json
+chromedriver
+CON
+*.md
+Dockerfile
+docker-compose.yml

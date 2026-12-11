@@ -1,1 +1,0 @@
-memberSearchIndex = [{"p":"iscteiul.ista","c":"Main","l":"Main()","u":"%3Cinit%3E()"},{"p":"iscteiul.ista","c":"Main","l":"main(String[])","u":"main(java.lang.String[])"}];updateSearchResults();

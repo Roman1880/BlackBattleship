@@ -1,0 +1,28 @@
+# Execução local da aplicação BlackBattleship.
+#
+#   docker compose up --build        # constrói a imagem a partir do Dockerfile
+#   docker compose up -d             # arranca em segundo plano
+#   docker compose logs -f           # segue o log da aplicação
+#   docker compose down              # pára e remove o contentor
+#
+# Para correr a imagem publicada pela pipeline em vez de a construir:
+#   IMAGE_NAME=<dockerhub-user>/battleship-game:latest docker compose up
+
+services:
+  battleship:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${IMAGE_NAME:-battleship-game:latest}
+    container_name: battleship
+    ports:
+      - "8080:8080"
+    environment:
+      SERVER_PORT: "8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
