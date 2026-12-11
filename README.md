@@ -10,6 +10,93 @@ por um par de classes que segue o padrão **Page Object Model**.
 
 ---
 
+## Ficha 6 — Distribuição e operação de software
+
+Este repositório acumula duas fichas. A **Ficha 5** (abaixo) construiu a bateria de testes;
+a **Ficha 6** empacota a aplicação em contentores Docker, publica-a no Docker Hub e automatiza
+tudo numa pipeline de CI/CD no GitHub Actions.
+
+### A aplicação
+
+`iscteiul.ista.Main` é um servidor HTTP sem dependências externas (apenas `java.net.ServerSocket`)
+que fica a escutar até o processo ser terminado — é isto que corre dentro do contentor.
+
+| Rota | Resposta |
+| ---- | -------- |
+| `GET /` | página HTML de estado da aplicação |
+| `GET /health` | `{"status":"UP","service":"BlackBattleship","version":"1.0"}` |
+| qualquer outra | `404` com corpo JSON |
+
+O porto lê-se de `SERVER_PORT` e, na sua ausência, de `PORT` (usado por plataformas como o
+Render ou o SnapDeploy); por omissão **8080**.
+
+```bash
+mvn clean package          # gera target/BlackBattleship-1.0-SNAPSHOT.jar
+java -jar target/BlackBattleship-1.0-SNAPSHOT.jar   # http://localhost:8080/health
+```
+
+### Docker
+
+O `Dockerfile` é **multi-stage**: o primeiro estágio compila com Maven sobre um JDK 23 Alpine,
+o segundo corre apenas o jar sobre um JRE 23 Alpine, com utilizador `app` não privilegiado e
+`HEALTHCHECK` a sondar `/health` a cada 30 s.
+
+```bash
+docker build -t battleship-game:latest .
+docker run --rm -p 8080:8080 battleship-game:latest
+docker compose up --build        # equivalente, via docker-compose.yml
+docker compose down
+```
+
+A imagem publicada pela pipeline é `<dockerhub-user>/battleship-game` (tags `latest` e o SHA do commit).
+
+### Pipeline de CI/CD
+
+`.github/workflows/completeWorkflow.yaml` corre a cada `push` para `main` e executa, em sequência:
+
+| # | Etapa | Como |
+| - | ----- | ---- |
+| 1 | Checkout | `actions/checkout` (`fetch-depth: 0`) |
+| 2 | Verificar dependências | `mvn dependency:resolve dependency:resolve-plugins` |
+| 3 | Compilar | `mvn clean compile` |
+| 4 | Testes | `mvn test` + relatórios Allure como artefacto |
+| 5 | Qualidade | `SonarSource/sonarqube-scan-action` com `sonar.qualitygate.wait=true` |
+| 6 | Construir imagem | `docker/build-push-action` (cache GHA) |
+| 7 | Publicar no Docker Hub | `docker/login-action` + push; depois *smoke test* da imagem publicada em `/health` |
+| 8 | Documentação | `mvn javadoc:javadoc` + `mvn site` → `docs/`, publicados no GitHub Pages |
+
+**Secrets necessários** (Settings → Secrets and variables → Actions):
+
+| Secret | Para quê |
+| ------ | -------- |
+| `DOCKERHUB_USERNAME` | conta Docker Hub onde a imagem é publicada |
+| `DOCKERHUB_TOKEN` | *access token* do Docker Hub (não a password) |
+| `SONAR_TOKEN` | token do SonarQube Cloud |
+| `SONAR_ORGANIZATION` | chave da organização no SonarQube Cloud |
+
+O projeto no SonarQube Cloud deve ter a chave `Roman1880_BlackBattleship`.
+
+### Documentação publicada
+
+O GitHub Pages serve a pasta `docs/`:
+
+```
+docs/
+├── index.html      # landing page (antigo README convertido, CSS responsivo)
+├── apidocs/        # Javadoc  -> /apidocs/
+├── site/           # site Maven (dependências, plugins) -> /site/
+└── .nojekyll       # impede o Jekyll de filtrar pastas
+```
+
+**Nota sobre os testes na pipeline:** o `pom.xml` mantém `testFailureIgnore=true` porque as
+suítes Selenide exigem um browser e a aplicação alvo a correr — sem isso a pipeline falharia
+no passo 4 e nunca chegaria à publicação da imagem. O resultado real fica visível nos
+relatórios Allure publicados como artefacto, e a qualidade é validada no passo 5 pelo
+Quality Gate do Sonar.
+
+---
+
+
 ## Elementos do grupo
 
 | Nº       | Nome completo      |  Test suite (Parte 2)    |

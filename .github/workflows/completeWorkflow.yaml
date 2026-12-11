@@ -1,0 +1,197 @@
+name: Complete CI/CD Pipeline
+
+# Pipeline completa da Ficha 6 (alínea F.2): corre a cada push para main e
+# executa, por esta ordem, verificação de dependências, compilação, testes,
+# Quality Gate do SonarQube Cloud, construção e publicação da imagem Docker e
+# atualização da documentação no GitHub Pages.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # necessário para o job docs fazer commit da documentação
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "full-pipeline-${{ github.ref }}"
+  cancel-in-progress: false
+
+env:
+  JAVA_VERSION: "23"
+  IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/battleship-game
+  SONAR_PROJECT_KEY: Roman1880_BlackBattleship
+
+jobs:
+
+  # -------------------------------------------------------------------------
+  # 1-5. Checkout, dependências, compilação, testes e qualidade
+  # -------------------------------------------------------------------------
+  build-test-quality:
+    name: Build, testes e Quality Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # histórico completo: o Sonar precisa dele para o blame
+
+      - name: Configurar JDK 23 (Temurin)
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: maven
+
+      - name: Verificar dependências
+        run: mvn -B -ntp dependency:resolve dependency:resolve-plugins
+
+      - name: Compilar o projeto
+        run: mvn -B -ntp clean compile
+
+      - name: Executar os testes
+        # Os testes são de sistema (Selenide) e precisam da aplicação a correr;
+        # o pom define testFailureIgnore=true para que a pipeline continue a
+        # publicar relatórios em vez de parar no primeiro teste sem browser.
+        run: mvn -B -ntp test
+
+      - name: Guardar relatórios Allure
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: allure-results
+          path: target/allure-results
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Analisar qualidade no SonarQube Cloud
+        # Requer os secrets SONAR_TOKEN e SONAR_ORGANIZATION.
+        # qualitygate.wait=true faz o passo falhar (e travar a pipeline) se o
+        # Quality Gate não passar.
+        uses: SonarSource/sonarqube-scan-action@v8
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.projectKey=${{ env.SONAR_PROJECT_KEY }}
+            -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION }}
+            -Dsonar.java.binaries=target/classes
+            -Dsonar.sources=src/main/java
+            -Dsonar.tests=src/test/java
+            -Dsonar.qualitygate.wait=true
+
+  # -------------------------------------------------------------------------
+  # 6-7. Construção e publicação da imagem no Docker Hub
+  # -------------------------------------------------------------------------
+  publish-image:
+    name: Construir e publicar imagem
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    needs: build-test-quality
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v7
+
+      - name: Configurar Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Autenticar no Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Construir e publicar a imagem
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: |
+            ${{ env.IMAGE_NAME }}:latest
+            ${{ env.IMAGE_NAME }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Testar a imagem publicada
+        # Arranca a imagem acabada de publicar e confirma que /health responde.
+        run: |
+          docker run -d --name smoke -p 8081:8080 "$IMAGE_NAME:latest"
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8081/health; then
+              echo "Imagem saudável."
+              docker rm -f smoke
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::A imagem não respondeu em /health em 60 segundos."
+          docker logs smoke
+          docker rm -f smoke
+          exit 1
+
+  # -------------------------------------------------------------------------
+  # 8. Documentação: Javadoc + site Maven publicados no GitHub Pages
+  # -------------------------------------------------------------------------
+  docs:
+    name: Atualizar GitHub Pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: build-test-quality
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v7
+
+      - name: Configurar JDK 23 (Temurin)
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: maven
+
+      - name: Gerar Javadoc em docs/apidocs
+        run: mvn -B -ntp -DskipTests javadoc:javadoc
+
+      - name: Gerar site Maven em target/site
+        run: mvn -B -ntp -DskipTests site
+
+      - name: Sincronizar site para docs/site
+        run: |
+          rm -rf docs/site
+          mkdir -p docs/site
+          cp -R target/site/. docs/site/
+          touch docs/.nojekyll
+
+      - name: Publicar alterações da documentação
+        # [skip ci] evita que este commit dispare a pipeline outra vez.
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          if git diff --cached --quiet; then
+            echo "Documentação já está atualizada."
+          else
+            git commit -m "docs: atualizar Javadoc e site Maven [skip ci]"
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Empacotar o site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

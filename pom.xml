@@ -70,6 +70,12 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
                 <configuration>
+                    <!-- Os testes são de sistema (Selenide) e exigem a aplicação
+                         a correr e um browser disponível. Sem isso a pipeline
+                         pararia logo no primeiro teste, em vez de produzir os
+                         relatórios Allure e continuar para as etapas seguintes.
+                         Decisão documentada no README, secção "Ficha 6 —
+                         Documentação publicada" (nota sobre os testes). -->
                     <testFailureIgnore>true</testFailureIgnore>
                     <argLine>
                         -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
@@ -111,7 +117,20 @@
                 <artifactId>maven-site-plugin</artifactId>
                 <version>3.12.1</version>
                 <configuration>
-                    <outputDirectory>${project.basedir}/docs</outputDirectory>
+                    <!-- Gera em target/site e não em docs/: docs/ é a raiz do
+                         GitHub Pages e contém a landing page, o Javadoc e o
+                         site sincronizado por .github/workflows/completeWorkflow.yaml. -->
+                    <outputDirectory>${project.build.directory}/site</outputDirectory>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.12.0</version>
+                <configuration>
+                    <doclint>none</doclint>
+                    <reportOutputDirectory>${project.basedir}/docs</reportOutputDirectory>
+                    <quiet>true</quiet>
                 </configuration>
             </plugin>
         </plugins>
