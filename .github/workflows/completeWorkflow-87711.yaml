@@ -1,0 +1,164 @@
+# Ficha 6 – Tarefa F: pipeline completa de CI/CD (aluno 87711 – José Gil)
+#
+# Etapas, por ordem:
+#   1. Checkout do código
+#   2. Verificar dependências
+#   3. Compilar (mvn clean compile)
+#   4. Testes unitários (mvn test)
+#   5. SonarQube Cloud + Quality Gate
+#   6. Construir a imagem Docker
+#   7. Publicar a imagem no Docker Hub        (só no ramo main)
+#   8. Atualizar a documentação no GitHub Pages (só no ramo main)
+#
+# Secrets necessários (Settings > Secrets and variables > Actions):
+#   SONAR_TOKEN, SONAR_ORGANIZATION, DOCKERHUB_USERNAME, DOCKERHUB_TOKEN
+
+name: Complete CI/CD Pipeline (87711)
+
+on:
+  push:
+    branches: [main, ci-87711]   # ci-87711: ramo de testes desta pipeline
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pipeline-87711-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  JAVA_VERSION: "23"                          # igual ao pom.xml
+  SONAR_PROJECT_KEY: Roman1880_BlackBattleship
+  IMAGE_NAME: battleship-game
+
+jobs:
+  # -------------------------------------------------------------------------
+  # 1–5: checkout, dependências, compilação, testes e Quality Gate
+  # -------------------------------------------------------------------------
+  build-test-quality:
+    name: 1-5 Build, testes e Quality Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: 1. Checkout do código
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0               # o Sonar precisa do histórico completo
+
+      - name: Instalar JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: maven
+
+      - name: 2. Verificar dependências
+        run: |
+          mvn -B -ntp dependency:resolve dependency:resolve-plugins
+          mvn -B -ntp dependency:tree
+
+      - name: 3. Compilar o projeto
+        run: mvn -B -ntp clean compile
+
+      - name: 4. Executar os testes unitários
+        run: mvn -B -ntp test
+
+      - name: 5. SonarQube Cloud + Quality Gate
+        # Usa o plugin Maven do Sonar (recomendado para projetos Maven),
+        # em vez da sonarqube-scan-action genérica.
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: >
+          mvn -B -ntp verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+          -DskipTests
+          -Dsonar.host.url=https://sonarcloud.io
+          -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION }}
+          -Dsonar.projectKey=${{ env.SONAR_PROJECT_KEY }}
+          -Dsonar.qualitygate.wait=true
+
+  # -------------------------------------------------------------------------
+  # 6–7: imagem Docker (constrói sempre; só publica a partir do main)
+  # -------------------------------------------------------------------------
+  docker:
+    name: 6-7 Imagem Docker
+    needs: build-test-quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v6
+
+      - name: Configurar Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Login no Docker Hub
+        if: github.ref == 'refs/heads/main'
+        uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: 6. Construir a imagem (e 7. publicar, no main)
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: ${{ github.ref == 'refs/heads/main' }}
+          load: ${{ github.ref != 'refs/heads/main' }}
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME || 'local' }}/${{ env.IMAGE_NAME }}:latest
+            ${{ secrets.DOCKERHUB_USERNAME || 'local' }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # -------------------------------------------------------------------------
+  # 8: documentação (Javadoc + site Maven) publicada no GitHub Pages
+  # -------------------------------------------------------------------------
+  docs-build:
+    name: 8a Gerar documentação
+    needs: build-test-quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v6
+
+      - name: Instalar JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: maven
+
+      - name: Gerar Javadoc (docs/apidocs) e site Maven (docs/site)
+        run: |
+          mvn -B -ntp -DskipTests javadoc:javadoc
+          mvn -B -ntp -DskipTests site
+          rm -rf docs/site && mkdir -p docs/site
+          cp -R target/site/. docs/site/
+          touch docs/.nojekyll
+
+      - name: Empacotar a documentação para o Pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+  docs-deploy:
+    name: 8b Publicar no GitHub Pages
+    needs: [docker, docs-build]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: 8. Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
