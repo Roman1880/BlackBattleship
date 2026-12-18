@@ -11,7 +11,7 @@
 #   8. Atualizar a documentação no GitHub Pages (só no ramo main)
 #
 # Secrets necessários (Settings > Secrets and variables > Actions):
-#   SONAR_TOKEN, DOCKERHUB_USERNAME, DOCKERHUB_TOKEN
+#   SONAR_TOKEN_87711, DOCKERHUB_USERNAME, DOCKERHUB_TOKEN
 
 name: Complete CI/CD Pipeline (87711)
 
@@ -29,8 +29,8 @@ concurrency:
 
 env:
   JAVA_VERSION: "23"                          # igual ao pom.xml
-  SONAR_ORGANIZATION: roman1880               # chave da organização (pública)
-  SONAR_PROJECT_KEY: Roman1880_BlackBattleship
+  SONAR_ORGANIZATION: lei-87711               # organização SonarQube Cloud do aluno 87711
+  SONAR_PROJECT_KEY: lei-87711_BlackBattleship
   IMAGE_NAME: battleship-game
 
 jobs:
@@ -70,7 +70,7 @@ jobs:
         # Usa o plugin Maven do Sonar (recomendado para projetos Maven),
         # em vez da sonarqube-scan-action genérica.
         env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN_87711 }}
         run: >
           mvn -B -ntp verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
           -DskipTests
