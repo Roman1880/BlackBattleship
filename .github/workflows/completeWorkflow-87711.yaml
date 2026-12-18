@@ -11,7 +11,7 @@
 #   8. Atualizar a documentação no GitHub Pages (só no ramo main)
 #
 # Secrets necessários (Settings > Secrets and variables > Actions):
-#   SONAR_TOKEN, SONAR_ORGANIZATION, DOCKERHUB_USERNAME, DOCKERHUB_TOKEN
+#   SONAR_TOKEN, DOCKERHUB_USERNAME, DOCKERHUB_TOKEN
 
 name: Complete CI/CD Pipeline (87711)
 
@@ -29,6 +29,7 @@ concurrency:
 
 env:
   JAVA_VERSION: "23"                          # igual ao pom.xml
+  SONAR_ORGANIZATION: roman1880               # chave da organização (pública)
   SONAR_PROJECT_KEY: Roman1880_BlackBattleship
   IMAGE_NAME: battleship-game
 
@@ -74,7 +75,7 @@ jobs:
           mvn -B -ntp verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
           -DskipTests
           -Dsonar.host.url=https://sonarcloud.io
-          -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION }}
+          -Dsonar.organization=${{ env.SONAR_ORGANIZATION }}
           -Dsonar.projectKey=${{ env.SONAR_PROJECT_KEY }}
           -Dsonar.qualitygate.wait=true
 
