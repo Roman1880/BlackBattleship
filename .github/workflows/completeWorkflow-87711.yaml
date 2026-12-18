@@ -72,6 +72,8 @@ jobs:
         # O plano gratuito só analisa o ramo principal (master no SonarQube): sonar.branch.name=master
         # faz com que as execuções no ramo de testes também sejam aceites.
         # O workflow de outro aluno (completeWorkflow.yaml) fica fora desta análise.
+        # Main.java (arranque do servidor HTTP) fica fora da métrica de cobertura:
+        # não é testável com testes unitários e é validado pelo /health da imagem.
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN_87711 }}
         run: >
@@ -82,6 +84,7 @@ jobs:
           -Dsonar.projectKey=${{ env.SONAR_PROJECT_KEY }}
           -Dsonar.branch.name=master
           -Dsonar.exclusions=.github/workflows/completeWorkflow.yaml
+          -Dsonar.coverage.exclusions=src/main/java/iscteiul/ista/Main.java
           -Dsonar.qualitygate.wait=true
 
   # -------------------------------------------------------------------------
