@@ -40,9 +40,9 @@ public class Main {
      */
     public static void main(String[] args) throws IOException {
         int port = resolvePort();
-        ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor();
-
-        try (ServerSocket serverSocket = new ServerSocket(port)) {
+        // try-with-resources fecha o ServerSocket e o ExecutorService no fim (Sonar java:S2095)
+        try (ServerSocket serverSocket = new ServerSocket(port);
+             ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor()) {
             System.out.printf("BlackBattleship %s a correr em http://0.0.0.0:%d%n", VERSION, port);
             System.out.printf("  pagina de estado : http://localhost:%d/%n", port);
             System.out.printf("  liveness probe   : http://localhost:%d/health%n", port);
@@ -52,7 +52,8 @@ public class Main {
                 pool.shutdown();
             }));
 
-            while (true) {
+            // termina quando o socket do servidor for fechado (Sonar java:S2189)
+            while (!serverSocket.isClosed()) {
                 Socket socket = serverSocket.accept();
                 pool.submit(() -> handle(socket));
             }
