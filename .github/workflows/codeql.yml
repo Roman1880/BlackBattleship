@@ -1,0 +1,50 @@
+# Ficha 6 – Tarefa F.1: Code scanning com CodeQL (aluno 87711)
+# Analisa o código Java e os workflows à procura de vulnerabilidades.
+# Os resultados aparecem em Security > Code scanning.
+
+name: CodeQL (Code scanning)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * 1"   # todas as segundas-feiras às 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analisar (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write   # necessário para enviar os resultados
+      actions: read
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: java-kotlin
+            build-mode: none     # não precisa de compilar o projeto
+          - language: actions    # analisa os próprios workflows
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v6
+
+      - name: Inicializar o CodeQL
+        uses: github/codeql-action/init@faf3e3d1797bc5b1e86869552ce4a683cbc8d678 # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode || 'none' }}
+
+      - name: Executar a análise
+        uses: github/codeql-action/analyze@faf3e3d1797bc5b1e86869552ce4a683cbc8d678 # v4.39.7
+        with:
+          category: "/language:${{ matrix.language }}"
