@@ -72,7 +72,7 @@ jobs:
         # Requer os secrets SONAR_TOKEN e SONAR_ORGANIZATION.
         # qualitygate.wait=true faz o passo falhar (e travar a pipeline) se o
         # Quality Gate não passar.
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
